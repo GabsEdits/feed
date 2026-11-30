@@ -28,9 +28,12 @@ export class AtomFeed extends BaseFeed<AtomEntry> {
    * @returns {string} The XML string of the Atom feed.
    */
   build(): string {
+    const mediaNamespace = this.items.some((item) => item.image)
+      ? ' xmlns:media="http://search.yahoo.com/mrss/"'
+      : "";
     const xmlParts: string[] = [
       `<?xml version="1.0" encoding="UTF-8"?>\n`,
-      `<feed xmlns="http://www.w3.org/2005/Atom">\n`,
+      `<feed xmlns="http://www.w3.org/2005/Atom"${mediaNamespace}>\n`,
       `  <title>${escapeXml(this.options.title)}</title>\n`,
       `  <subtitle>${escapeXml(this.options.description)}</subtitle>\n`,
       `  <link rel="alternate" href="${escapeXml(this.options.link)}"/>\n`,
