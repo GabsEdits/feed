@@ -358,6 +358,7 @@ Deno.test("Atom Feed Generation (well-formed + basic checks)", () => {
     id: "1",
     updated: new Date("2024-10-19T15:12:56Z"),
     summary: "Summary for Atom item 1",
+    image: "http://example.com/image.jpg",
     content: {
       body: "Content for Atom item 1",
       type: "html",
@@ -373,6 +374,10 @@ Deno.test("Atom Feed Generation (well-formed + basic checks)", () => {
   assert(hasText(feed.title), "Missing <feed><title>");
   assert(hasText(feed.id), "Missing <feed><id>");
   assert(hasText(feed.updated), "Missing <feed><updated>");
+  assert(
+    feed["@_xmlns:media"] === "http://search.yahoo.com/mrss/",
+    "Missing/incorrect xmlns:media for <media:thumbnail>",
+  );
 
   const entryValue = Array.isArray(feed.entry) ? feed.entry[0] : feed.entry;
   const entry = asRecord(entryValue, "Missing <entry>");
